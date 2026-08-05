@@ -3,7 +3,8 @@ This is a macOS command-line utility written in Swift to deduplicate files
 specified on stdin (e.g. with `find`).
 
 `dedupe` minimizes changes to the filesystem, so it will not re-clone a
-file that is already a clone (unless there are disjoint sets of clones).
+file that is already a clone (unless there are disjoint sets of clones,
+in which case it will extend the largest set).
 This requires holding metadata for all input files in memory, so there
 is some large but finite upper bound on the number of input files.
 
